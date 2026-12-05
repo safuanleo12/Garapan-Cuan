@@ -44,7 +44,11 @@ self.addEventListener("install", function (event) {
   event.waitUntil(
     Promise.all([
       caches.open(APP_SHELL_CACHE).then(function (cache) {
-        return cache.addAll(APP_SHELL_ASSETS);
+        return Promise.allSettled(
+          APP_SHELL_ASSETS.map(function (url) {
+            return cache.add(url).catch(function () {});
+          })
+        );
       }),
       caches.open(CDN_CACHE).then(function (cache) {
         return Promise.allSettled(
