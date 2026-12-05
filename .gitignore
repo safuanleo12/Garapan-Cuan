@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.log
+Code_PWA.gs
+Code.gs
+*.secret

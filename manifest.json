@@ -1,0 +1,72 @@
+{
+  "name": "GARAPAN CUAN 2026",
+  "short_name": "Garapan Cuan",
+  "description": "Aplikasi Manajemen Stok, Buyback, Finance Salary, Tips & Analisis Transaksi Garapan Cuan 2026.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1b36",
+  "theme_color": "#198754",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard Transaksi",
+      "short_name": "Dashboard",
+      "description": "Buka ringkasan KPI dan grafik transaksi",
+      "url": "./?view=DASHBOARD",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Stok & Buyback",
+      "short_name": "Buyback",
+      "description": "Kelola stok ready, hold, buyback & barcode",
+      "url": "./?view=BUYBACK",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Finance / Salary",
+      "short_name": "Finance",
+      "description": "Pantau & catat penghasilan bulanan",
+      "url": "./?view=SALARY",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Tips & Lain-Lain",
+      "short_name": "Tips",
+      "description": "Catat pengeluaran tambahan & tips",
+      "url": "./?view=TIPS",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
