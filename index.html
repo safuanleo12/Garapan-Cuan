@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
- <meta name="theme-color" content="#198754">
+ <meta name="theme-color" content="#0d6efd">
  <meta name="description" content="Aplikasi Manajemen Stok, Buyback, Finance Salary, Tips & Analisis Transaksi Garapan Cuan 2026.">
  <meta name="mobile-web-app-capable" content="yes">
  <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1900,8 +1900,24 @@
  }
 
  /* ================= PWA STYLES & SAFE AREA ================= */
+ html {
+ padding-bottom: 0 !important;
+ }
+ @media (max-width: 991.98px) {
+ body {
+ padding-bottom: 74px !important;
+ }
+ .header-bar {
+ padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+ padding-left: max(10px, env(safe-area-inset-left, 0px)) !important;
+ padding-right: max(10px, env(safe-area-inset-right, 0px)) !important;
+ }
  .mobile-bottom-nav {
- padding-bottom: env(safe-area-inset-bottom, 0px);
+ padding-top: 6px !important;
+ padding-left: max(4px, env(safe-area-inset-left, 0px)) !important;
+ padding-right: max(4px, env(safe-area-inset-right, 0px)) !important;
+ padding-bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 22px)) !important;
+ }
  }
  .pwa-offline-banner {
  position: fixed;
@@ -1913,7 +1929,7 @@
  color: #ffffff;
  font-size: 12px;
  font-weight: 700;
- padding: 6px 14px;
+ padding: calc(6px + env(safe-area-inset-top, 0px)) 14px 6px 14px;
  align-items: center;
  justify-content: center;
  text-align: center;
@@ -3155,6 +3171,7 @@
  bsModalEditSalary = new bootstrap.Modal(document.getElementById('editSalaryModal'));
  updateGreetingAndClock();
  updateMobileStickyOffset();
+ updatePwaThemeColor(currentTab);
  checkLoginSession();
  resetIdleTimer();
  setupPriceConfirmation();
@@ -3805,8 +3822,29 @@
  });
  }
 
+ const PWA_TAB_THEME_COLORS = {
+ DASHBOARD: '#0d6efd',
+ BUYBACK: '#198754',
+ SALARY: '#0d9488',
+ TIPS: '#fd7e14',
+ README: '#6f42c1'
+ };
+
+ function updatePwaThemeColor(tab) {
+ const color = PWA_TAB_THEME_COLORS[tab] || '#0d6efd';
+ let meta = document.querySelector('meta[name="theme-color"]');
+ if (!meta) {
+ meta = document.createElement('meta');
+ meta.name = 'theme-color';
+ document.head.appendChild(meta);
+ }
+ meta.setAttribute('content', color);
+ }
+
  function switchView(tab) {
  currentTab = tab;
+ updatePwaThemeColor(tab);
+ setTimeout(updateMobileStickyOffset, 50);
  const header = document.getElementById('mainHeader');
  const subPanel = document.getElementById('subPanelBuyback');
  const viewDash = document.getElementById('viewDashboard');

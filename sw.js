@@ -2,7 +2,7 @@
  * Service Worker PWA - GARAPAN CUAN 2026
  * Menggunakan path relatif agar kompatibel penuh di GitHub Pages (baik root maupun subpath repo).
  */
-const SW_VERSION = "gc-pwa-v1.0.0";
+const SW_VERSION = "gc-pwa-v1.0.2";
 const APP_SHELL_CACHE = SW_VERSION + "-shell";
 const CDN_CACHE = SW_VERSION + "-cdn";
 
