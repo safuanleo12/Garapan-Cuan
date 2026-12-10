@@ -1,8 +1,8 @@
 {
+  "id": "garapan-cuan-2026-pwa-v1",
   "name": "GARAPAN CUAN 2026",
   "short_name": "Garapan Cuan",
   "description": "Aplikasi Manajemen Stok, Buyback, Finance Salary, Tips & Analisis Transaksi Garapan Cuan 2026.",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
