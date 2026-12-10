@@ -1,91 +1,53 @@
-# GARAPAN CUAN 2026 — Progressive Web App (PWA) via GitHub Pages
+# GARAPAN CUAN 2026 — Auto-Updating PWA (GitHub Pages + Google Apps Script)
 
-Versi **PWA (Progressive Web App)** lengkap dari Web App **GARAPAN CUAN 2026** tanpa menghilangkan satu pun fitur bawaan:
-- ✅ Login & Hak Akses (`Owner`, `Admin`, `Viewer`) + Auto-Logout 5 menit
-- ✅ Dashboard Analisis Transaksi, KPI Detail Modal, Filter Bulan & Partner, Grafik Tren & Brand, serta **Export PDF**
-- ✅ Stok & Buyback (Ready / Hold / Sold), Input Barang + Upload Foto Invoice ke Google Drive, Input Barcode + Upload Foto Barcode ke Google Drive, Kalkulator Cuan & Saran Harga Buyback, Edit Transaksi, Batal, Toggle Hold/Stok
-- ✅ Finance / Salary (Grafik Bulanan, Filter Tahun, Input, Edit, Hapus)
-- ✅ Tips & Lain-Lain (Filter Bulan, Input, Hapus)
-- ✅ Readme Guide & Indikator Status WhatsApp Fonnte
-- ✅ **Fitur Baru PWA**: Installable ke Home Screen (Android, iOS, Desktop), Ikon Custom (termasuk Maskable & Apple Touch Icon), App Shortcuts, Cache Shell Offline + Snapshot Data Terakhir saat Offline, Notifikasi Update Otomatis.
+Progressive Web App (PWA) untuk **GARAPAN CUAN 2026** yang di-host di GitHub Pages dan memuat langsung URL hasil deploy **Google Apps Script Web App**.
+
+Dengan arsitektur ini, **setiap kali Anda mengubah `app.html` atau `Code.gs` di Google Apps Script lalu melakukan Deploy (Versi Baru pada deployment yang sama), tampilan dan fitur PWA di HP maupun PC akan otomatis ikut ter-update tanpa perlu mengubah file di GitHub lagi.**
 
 ---
 
 ## Struktur File
 
-### 1. Folder GitHub Pages (`garapan-cuan-pwa/`)
-Upload seluruh isi folder ini ke repository GitHub Anda:
-- `index.html` — Aplikasi utama Garapan Cuan lengkap + integrasi PWA
-- `manifest.json` — Manifest PWA (ikon, warna tema, mode standalone, shortcuts)
-- `sw.js` — Service Worker untuk caching aplikasi & dukungan offline
-- `pwa-config.js` — Konfigurasi URL Deployment Google Apps Script
-- `gas-bridge.js` — Jembatan pengganti `google.script.run` agar berjalan mulus di GitHub Pages (anti-CORS)
-- `pwa-install.js` — Banner install Android/iOS/Desktop, indikator offline, dan toast update versi baru
-- `offline.html` — Halaman fallback saat dibuka pertama kali tanpa internet
+- `index.html` — Shell PWA full-screen (`<iframe>` langsung ke link deploy Google Apps Script), splash screen, banner install Android/iOS/Desktop, dan deteksi offline/online otomatis
+- `pwa-config.js` — Konfigurasi terpusat untuk `GAS_WEBAPP_URL`
+- `manifest.json` — Manifest PWA (nama aplikasi, warna tema, mode `standalone`, shortcuts, dan ikon)
+- `sw.js` — Service Worker khusus shell GitHub Pages (tidak meng-cache domain `script.google.com` agar Web App selalu real-time & otomatis ter-update)
 - `icons/` — Paket ikon PWA lengkap (`192x192`, `512x512`, `maskable`, `apple-touch-icon`, `favicon`)
-- `.nojekyll` & `.github/workflows/deploy-pages.yml` — Konfigurasi siap pakai untuk GitHub Pages
-
-### 2. Backend Google Apps Script (`Code_PWA.gs`)
-File `Code_PWA.gs` diletakkan **di luar folder repo GitHub Pages** agar token Fonnte & Gemini API Key Anda tidak ikut terpublikasi ke GitHub publik.
+- `.nojekyll` — Memastikan GitHub Pages menyajikan seluruh file apa adanya
 
 ---
 
-## Langkah 1 — Update Backend Google Apps Script (Wajib 1x)
+## URL Web App yang Terhubung
 
-Karena PWA berjalan di domain GitHub Pages (bukan di iframe `script.google.com`), `Code.gs` perlu penambahan router PWA API di `doPost` agar menerima panggilan data dari GitHub Pages **tanpa mengganggu Webhook WhatsApp Fonnte & tab `LOG_WA`**.
-
-1. Buka Google Spreadsheet Anda → menu **Ekstensi (Extensions)** → **Apps Script**.
-2. Buka file `Code.gs`, ganti isinya dengan seluruh kode dari file **`Code_PWA.gs`**, lalu klik **Simpan (Ctrl+S)**.
-3. Klik **Deploy** → **Kelola deployment (Manage deployments)**.
-4. Klik ikon **Pensil (Edit)** pada deployment aktif Anda (`AKfycbzTJh_jsrrSSl6Skc8Y3oK5zL8d2DrPkkgtSAiXDk6mWhWFhIJSYTYf2WyLtA-I3VuZ3w`).
-5. Pada kolom **Versi (Version)**, pilih **Versi baru (New version)** *(penting: JANGAN buat deployment baru agar URL `/exec` tetap sama!)*.
-6. Pastikan pengaturan akses:
-   - **Jalankan sebagai (Execute as)**: `Saya (Me)`
-   - **Yang memiliki akses (Who has access)**: `Siapa saja (Anyone)`
-7. Klik **Deploy**.
-
-> **Tes cepat backend**: Buka link di browser:
-> `https://script.google.com/macros/s/AKfycbzTJh_jsrrSSl6Skc8Y3oK5zL8d2DrPkkgtSAiXDk6mWhWFhIJSYTYf2WyLtA-I3VuZ3w/exec?action=ping`
-> Jika muncul `{"ok":true,"pwaApi":true,"app":"GARAPAN CUAN",...}`, berarti backend PWA sudah siap!
-
----
-
-## Langkah 2 — Publish ke GitHub Pages
-
-### Cara A: Via Website GitHub (Tanpa Terminal)
-1. Buat repository baru di GitHub (misalnya `garapan-cuan-pwa`) dengan visibility **Public** *(atau Private jika memakai GitHub Pro)*.
-2. Upload seluruh isi folder `garapan-cuan-pwa/` (termasuk folder `icons/` dan file `.nojekyll`).
-3. Masuk ke menu **Settings** → **Pages**.
-4. Pada **Build and deployment → Source**:
-   - Pilih **Deploy from a branch** → Branch `main` → Folder `/ (root)` → klik **Save**, **ATAU**
-   - Pilih **GitHub Actions** (workflow `.github/workflows/deploy-pages.yml` sudah tersedia otomatis).
-5. Tunggu 1–2 menit, lalu buka URL GitHub Pages Anda: `https://<username-github>.github.io/<nama-repo>/`.
-
-### Cara B: Via Git CLI
-```bash
-cd garapan-cuan-pwa
-git init
-git branch -M main
-git add .
-git commit -m "Deploy Garapan Cuan 2026 PWA"
-git remote add origin https://github.com/<USERNAME>/<NAMA-REPO>.git
-git push -u origin main
+```text
+https://script.google.com/macros/s/AKfycbzTJh_jsrrSSl6Skc8Y3oK5zL8d2DrPkkgtSAiXDk6mWhWFhIJSYTYf2WyLtA-I3VuZ3w/exec
 ```
 
----
+Pastikan pada `Code.gs` di Google Apps Script fungsi `doGet` tetap menggunakan:
 
-## Langkah 3 — Cara Install PWA di Perangkat
-
-- **Android (Chrome / Edge)**: Buka link GitHub Pages → ketuk tombol **Install** pada banner yang muncul di bawah layar, atau ketuk menu titik tiga (`⋮`) → **Tambahkan ke layar utama / Install app**.
-- **iPhone / iPad (Safari)**: Buka link GitHub Pages di **Safari** → ketuk tombol **Share** (`⬆️`) → pilih **Add to Home Screen / Tambah ke Layar Utama** → **Add**.
-- **Laptop / PC (Chrome / Edge)**: Klik tombol **Install Aplikasi** di sidebar kiri atau ikon install di sebelah kanan address bar browser.
-
----
-
-## Mengganti URL Deployment di Masa Depan
-
-Jika suatu saat Anda membuat URL deployment Google Apps Script baru, cukup edit 1 baris pada file `pwa-config.js`:
-```js
-GAS_WEBAPP_URL: "https://script.google.com/macros/s/URL_BARU_ANDA/exec",
+```javascript
+.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
 ```
-Lalu commit & push ke GitHub — PWA akan otomatis memperbarui dirinya.
+
+*(Sudah aktif pada `Code.gs` Anda.)*
+
+---
+
+## Cara Update Web App agar PWA Otomatis Ter-update
+
+1. Edit `app.html` atau `Code.gs` di Google Apps Script lalu **Simpan**.
+2. Klik **Deploy** → **Kelola deployment (Manage deployments)**.
+3. Klik ikon **Edit (Pensil)** pada deployment yang sudah aktif.
+4. Pada kolom **Versi (Version)**, pilih **Versi baru (New version)** — *jangan buat deployment baru agar URL `/exec` tetap sama*.
+5. Klik **Deploy**.
+6. Buka ulang aplikasi PWA **Garapan Cuan** — perubahan langsung muncul otomatis!
+
+> **Jika suatu saat Anda membuat URL Deployment baru:** cukup ganti URL pada `pwa-config.js` (dan atribut `src` / `DEFAULT_GAS_URL` di `index.html`), lalu commit & push ke GitHub.
+
+---
+
+## Cara Install PWA di Perangkat
+
+- **Android (Chrome / Edge)**: Buka `https://safuanleo12.github.io/Garapan-Cuan/` → ketuk tombol **Install** pada banner bawah, atau menu titik tiga (`⋮`) → **Install app / Tambahkan ke layar utama**.
+- **iPhone / iPad (Safari)**: Buka link GitHub Pages di **Safari** → ketuk tombol **Bagikan (Share)** → pilih **Tambah ke Layar Utama (Add to Home Screen)** → **Tambah**.
+- **Laptop / PC (Chrome / Edge)**: Klik ikon **Install** di ujung kanan address bar browser.
