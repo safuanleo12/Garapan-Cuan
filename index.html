@@ -340,43 +340,6 @@
  min-width: 0 !important;
  margin-right: 12px !important;
  }
- }
-
- @media (min-width: 992px) and (max-width: 1399.98px) {
- .desktop-sidebar {
- padding-top: max(40px, calc(24px + env(safe-area-inset-top, 0px))) !important;
- }
- .desktop-header-bar {
- padding: max(36px, calc(16px + env(safe-area-inset-top, 0px))) 24px 18px 24px !important;
- }
- .desktop-header-title-area #desktopPageTitle {
- font-size: 17px !important;
- line-height: 1.25 !important;
- }
- .desktop-header-title-area #desktopSyncStatus {
- font-size: 11.5px !important;
- display: block;
- margin-top: 2px;
- }
- .desktop-header-action,
- #whatsappStatusWidget.whatsapp-status-pill,
- .desktop-session-status-badge {
- font-size: 12.5px !important;
- padding: 0 12px !important;
- height: 36px !important;
- border-radius: 50rem !important;
- }
- .desktop-session-status-badge i {
- font-size: 13.5px !important;
- margin-right: 6px !important;
- }
- #whatsappStatusWidget .whatsapp-dot {
- width: 9px !important;
- height: 9px !important;
- }
- }
-
- @media (min-width: 992px) {
 
  .desktop-filter-card {
  max-width: 380px !important;
@@ -541,6 +504,29 @@
  font-size: 16px !important;
  width: 100% !important;
  box-sizing: border-box !important;
+ overflow: hidden !important;
+ height: 100% !important;
+ display: flex !important;
+ flex-direction: column !important;
+ }
+ .desktop-card-item > .d-flex {
+ gap: 8px;
+ flex-wrap: wrap;
+ max-width: 100%;
+ }
+ .desktop-card-item > .d-flex:first-child {
+ flex-wrap: nowrap;
+ }
+ .desktop-card-item > .d-flex:first-child > div:first-child {
+ min-width: 0;
+ flex: 1 1 auto;
+ }
+ .desktop-card-item > .d-flex:first-child > div:last-child {
+ flex-shrink: 0;
+ }
+ .desktop-card-item .fw-bold.text-dark {
+ min-width: 0;
+ overflow-wrap: anywhere;
  }
  
  .desktop-card-item .badge.bg-light,
@@ -875,6 +861,183 @@
  font-size: 16px !important;
  padding: 10px 24px !important;
  border-radius: 12px !important;
+ }
+ }
+
+ @media (min-width: 992px) and (max-width: 1399.98px) {
+ .desktop-sidebar {
+ padding-top: max(40px, calc(24px + env(safe-area-inset-top, 0px))) !important;
+ }
+ .desktop-header-bar {
+ padding: max(36px, calc(16px + env(safe-area-inset-top, 0px))) 24px 18px 24px !important;
+ }
+ .main-content-wrapper {
+ padding: 20px 24px !important;
+ }
+ .sticky-sub-panel {
+ padding: 12px 24px !important;
+ }
+ .desktop-header-title-area #desktopPageTitle {
+ font-size: 17px !important;
+ line-height: 1.25 !important;
+ }
+ .desktop-header-title-area #desktopSyncStatus {
+ font-size: 11.5px !important;
+ display: block;
+ margin-top: 2px;
+ }
+ .desktop-header-action,
+ #whatsappStatusWidget.whatsapp-status-pill,
+ .desktop-session-status-badge {
+ font-size: 12.5px !important;
+ padding: 0 12px !important;
+ height: 36px !important;
+ border-radius: 50rem !important;
+ }
+ .desktop-session-status-badge i {
+ font-size: 13.5px !important;
+ margin-right: 6px !important;
+ }
+ #whatsappStatusWidget .whatsapp-dot {
+ width: 9px !important;
+ height: 9px !important;
+ }
+
+ /* Rapikan Sub-Panel Stok di Tablet/iPad agar semua filter & Input Barcode tampil utuh */
+ .sticky-sub-panel-grid {
+ gap: 10px !important;
+ }
+ .desktop-buyback-top-bar {
+ flex-direction: column !important;
+ gap: 10px !important;
+ }
+ .desktop-summary-card {
+ min-height: auto !important;
+ padding: 14px 18px !important;
+ border-radius: 14px !important;
+ width: 100% !important;
+ }
+ .desktop-summary-card .small.text-muted.fw-semibold {
+ font-size: 13px !important;
+ }
+ .desktop-summary-card #summaryCount {
+ font-size: 17px !important;
+ }
+ .desktop-summary-card .summary-breakdown-badge {
+ font-size: 12px !important;
+ padding: 4px 9px !important;
+ }
+ .desktop-summary-card .text-end #summaryModal {
+ font-size: 16px !important;
+ }
+ .desktop-summary-card .btn-toggle-modal {
+ font-size: 12px !important;
+ padding: 3px 9px !important;
+ }
+ .buyback-filter-barcode-row {
+ flex-wrap: wrap !important;
+ gap: 8px !important;
+ }
+ .desktop-filter-pills {
+ flex-wrap: wrap !important;
+ gap: 6px !important;
+ }
+ .desktop-filter-pills button,
+ .desktop-input-btn {
+ padding: 8px 12px !important;
+ font-size: 13px !important;
+ border-radius: 10px !important;
+ }
+ .desktop-search-box {
+ padding: 10px 14px !important;
+ font-size: 14px !important;
+ border-radius: 12px !important;
+ }
+
+ /* Rapikan Kartu Transaksi (Dashboard & Stok) di Tablet/iPad agar nol overflow */
+ .desktop-card-item {
+ padding: 16px 18px !important;
+ border-radius: 15px !important;
+ margin-bottom: 0 !important;
+ font-size: 13.5px !important;
+ overflow: hidden !important;
+ height: 100% !important;
+ display: flex !important;
+ flex-direction: column !important;
+ }
+ .desktop-card-item .badge.bg-light,
+ .desktop-card-item .badge-no,
+ .desktop-card-item .mp-badge,
+ .desktop-card-item .badge.badge-sold,
+ .desktop-card-item .badge.badge-stok,
+ .desktop-card-item .badge.badge-hold {
+ height: 28px !important;
+ font-size: 12px !important;
+ padding: 0 9px !important;
+ border-radius: 7px !important;
+ }
+ .desktop-card-item .card-brand-badge {
+ min-width: 58px !important;
+ }
+ .desktop-card-item .fw-bold.text-dark {
+ font-size: 15px !important;
+ line-height: 1.25 !important;
+ }
+ .desktop-card-item .desktop-invoice-text {
+ font-size: 12px !important;
+ padding: 4px 10px !important;
+ max-width: 100% !important;
+ overflow: hidden !important;
+ text-overflow: ellipsis !important;
+ white-space: nowrap !important;
+ }
+ .desktop-card-item .desktop-partner-text {
+ font-size: 13.5px !important;
+ }
+ .desktop-card-item .font-monospace,
+ .desktop-card-item .text-muted span,
+ .desktop-card-item .text-muted,
+ .desktop-card-item .text-muted strong,
+ .desktop-card-item .text-dark,
+ .desktop-card-item div.text-muted.mt-0.5,
+ .desktop-card-item div.text-muted.mt-1:not(.d-flex) {
+ font-size: 13px !important;
+ }
+ .desktop-card-item .desktop-invoice-photo-btn {
+ height: 30px !important;
+ width: auto !important;
+ min-width: 84px !important;
+ font-size: 12px !important;
+ padding: 0 10px !important;
+ gap: 5px !important;
+ }
+ .desktop-card-item .desktop-invoice-photo-btn i {
+ font-size: 12.5px !important;
+ }
+ .desktop-card-item hr {
+ margin: 10px 0 !important;
+ }
+ .desktop-card-item span.text-muted {
+ font-size: 11.5px !important;
+ }
+ .desktop-card-item strong.text-danger,
+ .desktop-card-item strong.text-success,
+ .desktop-card-item strong.text-primary {
+ font-size: 15.5px !important;
+ }
+ .desktop-card-item .cuan-pct-badge {
+ font-size: 11px !important;
+ padding: 1px 6px !important;
+ }
+ .desktop-card-item .btn-action-group {
+ margin-top: auto !important;
+ padding-top: 12px !important;
+ gap: 6px !important;
+ }
+ .desktop-card-item .btn-action-group .btn {
+ font-size: 12px !important;
+ padding: 7px 6px !important;
+ border-radius: 8px !important;
  }
  }
 
@@ -5402,7 +5565,7 @@
  const cuanColorClass = cuanNum < 0 ? 'text-danger' : 'text-success';
 
  html += `
- <div class="col-12 col-md-6 col-lg-4">
+ <div class="col-12 col-md-6 col-lg-6 col-xxl-4">
  <div class="card-item desktop-card-item">
  <div class="d-flex justify-content-between align-items-start mb-1">
  <div class="d-flex align-items-center">
@@ -5496,7 +5659,7 @@
  : `<strong class="text-primary mobile-amount-pill mobile-pill-buyback">${x.buyback ? 'Rp ' + Number(x.buyback).toLocaleString('id-ID') : '-'}</strong>`;
 
  html += `
- <div class="col-12 col-md-6 col-lg-4">
+ <div class="col-12 col-md-6 col-lg-6 col-xxl-4">
  <div class="card-item desktop-card-item">
  <div class="d-flex justify-content-between align-items-start mb-1">
  <div class="d-flex align-items-center">
