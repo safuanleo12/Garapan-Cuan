@@ -281,7 +281,7 @@
  }
  
  .desktop-header-bar {
- padding: 24px 48px !important;
+ padding: max(28px, calc(20px + env(safe-area-inset-top, 0px))) 48px 24px 48px !important;
  }
  .desktop-header-bar .app-container {
  max-width: 100% !important;
@@ -343,8 +343,11 @@
  }
 
  @media (min-width: 992px) and (max-width: 1399.98px) {
+ .desktop-sidebar {
+ padding-top: max(40px, calc(24px + env(safe-area-inset-top, 0px))) !important;
+ }
  .desktop-header-bar {
- padding: 18px 24px !important;
+ padding: max(36px, calc(16px + env(safe-area-inset-top, 0px))) 24px 18px 24px !important;
  }
  .desktop-header-title-area #desktopPageTitle {
  font-size: 17px !important;
