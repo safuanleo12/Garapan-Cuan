@@ -405,12 +405,14 @@
  margin-bottom: 24px !important;
  }
  .desktop-kpi-card {
- min-height: 145px !important;
- padding: 26px 30px !important;
- border-radius: 20px !important;
+ min-height: 124px !important;
+ padding: 20px 22px !important;
+ border-radius: 18px !important;
+ margin-bottom: 0 !important;
  align-items: flex-start !important;
  text-align: left !important;
  cursor: pointer;
+ overflow: hidden !important;
  transition: transform 0.2s ease, box-shadow 0.2s ease;
  }
  .desktop-kpi-card:hover {
@@ -418,14 +420,18 @@
  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
  }
  .desktop-kpi-card small {
- font-size: 16px !important;
- letter-spacing: 0.6px;
+ font-size: 15px !important;
+ letter-spacing: 0.4px;
  opacity: 0.95;
+ white-space: nowrap;
  }
  .desktop-kpi-val {
- font-size: 32px !important;
- margin-top: 16px !important;
+ font-size: clamp(18px, 1.85vw, 28px) !important;
+ margin-top: 10px !important;
  font-weight: 900 !important;
+ width: 100% !important;
+ white-space: nowrap !important;
+ line-height: 1.2 !important;
  }
 
  .desktop-control-stok {
@@ -1038,6 +1044,18 @@
  font-size: 12px !important;
  padding: 7px 6px !important;
  border-radius: 8px !important;
+ }
+ .desktop-kpi-card {
+ min-height: 108px !important;
+ padding: 16px 18px !important;
+ border-radius: 16px !important;
+ }
+ .desktop-kpi-card small {
+ font-size: 14px !important;
+ }
+ .desktop-kpi-val {
+ font-size: 24px !important;
+ margin-top: 8px !important;
  }
  }
 
@@ -1863,6 +1881,8 @@
  font-weight: 900;
  line-height: 1.2;
  margin-top: 4px !important;
+ width: 100%;
+ white-space: nowrap;
  }
 
  .card-item { 
@@ -2494,26 +2514,26 @@
  </div>
 
  <!-- KARTU KPI INTERAKTIF -->
- <div class="row g-1 mb-2 px-1 align-items-stretch desktop-kpi-row">
- <div class="col-6 col-md-3">
+ <div class="row g-2 g-lg-3 mb-2 px-1 align-items-stretch desktop-kpi-row">
+ <div class="col-6 col-xl-3">
  <div class="kpi-card kpi-cuan desktop-kpi-card" onclick="openKpiDetailModal('cuan')" title="Klik untuk melihat detail Realisasi Cuan">
  <small class="opacity-75">Realisasi Cuan <i class="fa-solid fa-circle-info ms-1"></i></small>
  <div class="kpi-val-text desktop-kpi-val" id="kpiCuan">Rp 0</div>
  </div>
  </div>
- <div class="col-6 col-md-3">
+ <div class="col-6 col-xl-3">
  <div class="kpi-card kpi-omset desktop-kpi-card" onclick="openKpiDetailModal('omset')" title="Klik untuk melihat detail Total Omset">
  <small class="opacity-75">Total Omset <i class="fa-solid fa-circle-info ms-1"></i></small>
  <div class="kpi-val-text desktop-kpi-val" id="kpiOmset">Rp 0</div>
  </div>
  </div>
- <div class="col-6 col-md-3">
+ <div class="col-6 col-xl-3">
  <div class="kpi-card kpi-unit desktop-kpi-card" onclick="openKpiDetailModal('unit')" title="Klik untuk melihat detail Unit Terjual">
  <small class="opacity-75">Unit Terjual <i class="fa-solid fa-circle-info ms-1"></i></small>
  <div class="kpi-val-text desktop-kpi-val" id="kpiUnit">0 Unit</div>
  </div>
  </div>
- <div class="col-6 col-md-3">
+ <div class="col-6 col-xl-3">
  <div class="kpi-card kpi-stok desktop-kpi-card" onclick="openKpiDetailModal('stok')" title="Klik untuk melihat detail Modal Tertahan">
  <small class="opacity-75">Modal Tertahan <i class="fa-solid fa-circle-info ms-1"></i></small>
  <div class="kpi-val-text desktop-kpi-val" id="kpiStok">Rp 0</div>
@@ -4093,6 +4113,23 @@
  });
  }
 
+ function fitKpiValues() {
+ ['kpiCuan', 'kpiOmset', 'kpiUnit', 'kpiStok'].forEach(function(id) {
+ const el = document.getElementById(id);
+ if (!el || el.clientWidth <= 0) return;
+ el.style.removeProperty('font-size');
+ let size = parseFloat(window.getComputedStyle(el).fontSize) || 24;
+ const minSize = 11;
+ let guard = 0;
+ while (el.scrollWidth > el.clientWidth && size > minSize && guard < 30) {
+ size -= 1;
+ el.style.setProperty('font-size', size + 'px', 'important');
+ guard++;
+ }
+ });
+ }
+ window.addEventListener('resize', fitKpiValues);
+
  function updateDashboardModalDisplays() {
  const kpi = window.currentDashboardKpi || { cuan: 0, omset: 0, stok: 0 };
  const cuanEl = document.getElementById('kpiCuan');
@@ -4102,6 +4139,7 @@
  if (cuanEl) cuanEl.innerText = isDashboardModalVisible ? 'Rp ' + (kpi.cuan || 0).toLocaleString('id-ID') : '••••••••';
  if (omsetEl) omsetEl.innerText = isDashboardModalVisible ? 'Rp ' + (kpi.omset || 0).toLocaleString('id-ID') : '••••••••';
  if (stokEl) stokEl.innerText = isDashboardModalVisible ? 'Rp ' + (kpi.stok || 0).toLocaleString('id-ID') : '••••••••';
+ requestAnimationFrame(fitKpiValues);
 
  document.querySelectorAll('.dash-modal-val').forEach(el => {
  const val = Number(el.getAttribute('data-modal')) || 0;
