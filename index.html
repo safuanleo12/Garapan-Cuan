@@ -19,6 +19,16 @@
  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+ <script>
+ (function() {
+ try {
+ if (localStorage.getItem('gc_theme_mode') === 'dark') {
+ document.documentElement.setAttribute('data-theme', 'dark');
+ document.documentElement.setAttribute('data-bs-theme', 'dark');
+ }
+ } catch (e) {}
+ })();
+ </script>
  <style>
  :root {
  --primary-color: #198754;
@@ -2271,13 +2281,244 @@
  margin-bottom: 6px;
  filter: drop-shadow(0 4px 10px rgba(11, 27, 54, 0.25));
  }
+
+ /* ================= DARK / LIGHT MODE TOGGLE & THEME ================= */
+ .btn-theme-toggle {
+ min-width: 30px !important;
+ padding-left: 8px !important;
+ padding-right: 8px !important;
+ justify-content: center !important;
+ }
+ @media (min-width: 992px) {
+ .btn-theme-toggle {
+ width: 42px !important;
+ padding: 0 !important;
+ }
+ }
+ @media (min-width: 992px) and (max-width: 1399.98px) {
+ .btn-theme-toggle {
+ width: 36px !important;
+ padding: 0 !important;
+ }
+ }
+ .login-theme-toggle-btn {
+ position: absolute;
+ top: 12px;
+ right: 12px;
+ width: 32px;
+ height: 32px;
+ border-radius: 50%;
+ border: 1px solid rgba(100, 116, 139, 0.28);
+ background: rgba(100, 116, 139, 0.1);
+ color: #475569;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ transition: all 0.2s ease;
+ }
+ .login-theme-toggle-btn:hover {
+ background: rgba(100, 116, 139, 0.2);
+ }
+
+ html[data-theme="dark"] {
+ --bg-color: #0f172a;
+ color-scheme: dark;
+ }
+ html[data-theme="dark"] body {
+ background-color: #0f172a !important;
+ color: #e2e8f0 !important;
+ }
+ html[data-theme="dark"] .sticky-top-wrapper,
+ html[data-theme="dark"] .sticky-sub-panel {
+ background-color: #0f172a !important;
+ }
+ html[data-theme="dark"] .desktop-sidebar {
+ background: #1e293b !important;
+ border-right-color: #334155 !important;
+ box-shadow: 2px 0 18px rgba(0, 0, 0, 0.35) !important;
+ }
+ html[data-theme="dark"] .desktop-nav-menu button {
+ color: #cbd5e1 !important;
+ }
+ html[data-theme="dark"] .desktop-nav-menu button:hover:not(.active) {
+ background: #273549 !important;
+ color: #ffffff !important;
+ }
+ html[data-theme="dark"] .desktop-footer-info,
+ html[data-theme="dark"] .desktop-sidebar .border-top {
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .card,
+ html[data-theme="dark"] .card-item,
+ html[data-theme="dark"] .desktop-card-item,
+ html[data-theme="dark"] .summary-card,
+ html[data-theme="dark"] .desktop-summary-card,
+ html[data-theme="dark"] .filter-card,
+ html[data-theme="dark"] .desktop-filter-card,
+ html[data-theme="dark"] .desktop-dashboard-nilai-card,
+ html[data-theme="dark"] .chart-container,
+ html[data-theme="dark"] .desktop-chart-container,
+ html[data-theme="dark"] .desktop-control-stok,
+ html[data-theme="dark"] .readme-card,
+ html[data-theme="dark"] .desktop-readme-card,
+ html[data-theme="dark"] .login-card,
+ html[data-theme="dark"] .pwa-install-banner,
+ html[data-theme="dark"] #viewSalary .salary-header-bar,
+ html[data-theme="dark"] .bg-white {
+ background: #1e293b !important;
+ background-color: #1e293b !important;
+ color: #f1f5f9 !important;
+ border-color: #334155 !important;
+ box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+ }
+ html[data-theme="dark"] .bg-light,
+ html[data-theme="dark"] .cuan-calc-box,
+ html[data-theme="dark"] .suggestion-item,
+ html[data-theme="dark"] .desktop-invoice-text,
+ html[data-theme="dark"] .input-group-text,
+ html[data-theme="dark"] .btn-toggle-modal {
+ background: #273549 !important;
+ background-color: #273549 !important;
+ color: #e2e8f0 !important;
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .suggestion-item:hover {
+ background: #334155 !important;
+ }
+ html[data-theme="dark"] .text-dark,
+ html[data-theme="dark"] .desktop-brand-top,
+ html[data-theme="dark"] .desktop-footer-info .text-dark {
+ color: #f1f5f9 !important;
+ }
+ html[data-theme="dark"] .text-muted,
+ html[data-theme="dark"] .text-secondary,
+ html[data-theme="dark"] .desktop-footer-info .text-secondary {
+ color: #94a3b8 !important;
+ }
+ html[data-theme="dark"] .kpi-stok,
+ html[data-theme="dark"] .kpi-stok small,
+ html[data-theme="dark"] .kpi-stok .kpi-val-text {
+ color: #1e293b !important;
+ }
+ html[data-theme="dark"] .form-control,
+ html[data-theme="dark"] .form-select,
+ html[data-theme="dark"] select,
+ html[data-theme="dark"] option,
+ html[data-theme="dark"] .search-box,
+ html[data-theme="dark"] .desktop-search-box {
+ background-color: #0f172a !important;
+ color: #f1f5f9 !important;
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .form-control::placeholder,
+ html[data-theme="dark"] .search-box::placeholder {
+ color: #64748b !important;
+ }
+ html[data-theme="dark"] .status-filter-pills button:not(.active) {
+ background: #1e293b !important;
+ color: #cbd5e1 !important;
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .mobile-bottom-nav {
+ background: #1e293b !important;
+ border-top-color: #334155 !important;
+ box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.4) !important;
+ }
+ html[data-theme="dark"] .mobile-bottom-nav::after {
+ background: #1e293b !important;
+ }
+ html[data-theme="dark"] .mobile-bottom-nav button:not(.active) {
+ background: #273549 !important;
+ border-color: #334155 !important;
+ color: #cbd5e1 !important;
+ }
+ html[data-theme="dark"] .table {
+ --bs-table-bg: transparent;
+ --bs-table-color: #e2e8f0;
+ --bs-table-border-color: #334155;
+ --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+ --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+ color: #e2e8f0 !important;
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .table thead th,
+ html[data-theme="dark"] .table-light {
+ background-color: #273549 !important;
+ color: #f1f5f9 !important;
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .modal-content {
+ background-color: #1e293b !important;
+ color: #f1f5f9 !important;
+ border: 1px solid #334155 !important;
+ }
+ html[data-theme="dark"] .modal-header,
+ html[data-theme="dark"] .modal-footer {
+ border-color: #334155 !important;
+ }
+ html[data-theme="dark"] .modal-title {
+ color: #f1f5f9 !important;
+ }
+ html[data-theme="dark"] .mobile-pill-modal {
+ background-color: rgba(239, 68, 68, 0.16) !important;
+ border-color: rgba(239, 68, 68, 0.35) !important;
+ color: #fca5a5 !important;
+ }
+ html[data-theme="dark"] .mobile-pill-cuan {
+ background-color: rgba(34, 197, 94, 0.16) !important;
+ border-color: rgba(34, 197, 94, 0.35) !important;
+ color: #86efac !important;
+ }
+ html[data-theme="dark"] .mobile-pill-cuan-neg {
+ background-color: rgba(239, 68, 68, 0.16) !important;
+ border-color: rgba(239, 68, 68, 0.35) !important;
+ color: #fca5a5 !important;
+ }
+ html[data-theme="dark"] .mobile-pill-buyback {
+ background-color: rgba(59, 130, 246, 0.16) !important;
+ border-color: rgba(59, 130, 246, 0.35) !important;
+ color: #93c5fd !important;
+ }
+ html[data-theme="dark"] .btn-outline-secondary {
+ color: #cbd5e1 !important;
+ border-color: #475569 !important;
+ }
+ html[data-theme="dark"] .btn-outline-secondary:hover {
+ background-color: #334155 !important;
+ color: #ffffff !important;
+ }
+ html[data-theme="dark"] .btn-light {
+ background-color: #273549 !important;
+ border-color: #334155 !important;
+ color: #e2e8f0 !important;
+ }
+ html[data-theme="dark"] .login-theme-toggle-btn {
+ background: rgba(255, 255, 255, 0.08);
+ border-color: rgba(255, 255, 255, 0.18);
+ color: #fbbf24;
+ }
+ html[data-theme="dark"] .control-stok-brand-badge,
+ html[data-theme="dark"] .badge.mobile-brand-badge,
+ html[data-theme="dark"] .summary-breakdown-badge {
+ color: #0f172a !important;
+ }
+ html[data-theme="dark"] #whatsappStatusWidgetMobile,
+ html[data-theme="dark"] .mobile-wa-pill {
+ background-color: #1e293b !important;
+ border-color: #334155 !important;
+ color: #e2e8f0 !important;
+ }
  </style>
 </head>
 <body>
 
  <!-- POPUP LOGIN -->
  <div id="loginOverlay">
- <div class="login-card text-center">
+ <div class="login-card text-center position-relative">
+ <button type="button" class="login-theme-toggle-btn" onclick="toggleAppTheme()" title="Ganti Dark / Light Mode" aria-label="Ganti tema gelap atau terang">
+ <i class="fa-solid fa-moon" id="loginThemeToggleIcon"></i>
+ </button>
  <div class="mb-2">
  <div class="mb-1">
  <img src="./icons/icon-192.png" alt="Logo Garapan Cuan" class="login-pwa-logo">
@@ -2403,6 +2644,9 @@
  <span>Hak Akses : <strong id="desktopActiveRoleText" class="text-uppercase text-warning ms-1">Viewer</strong></span>
  </div>
  </div>
+ <button type="button" id="btnThemeToggle" class="btn-header-action desktop-header-action btn-theme-toggle" onclick="toggleAppTheme()" title="Ganti Dark / Light Mode" aria-label="Ganti tema gelap atau terang">
+ <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+ </button>
  <button class="btn-header-action desktop-header-action" onclick="manualRefreshData()" title="Segarkan">
  <i class="fa-solid fa-arrows-rotate" id="refreshIcon"></i><span>Segarkan</span>
  </button>
@@ -3433,12 +3677,65 @@
  idleTimer = setTimeout(triggerAutoLogout, IDLE_TIMEOUT);
  }
 
+ function clearAuthStoragePreserveTheme() {
+ const savedTheme = localStorage.getItem('gc_theme_mode');
+ localStorage.clear();
+ sessionStorage.clear();
+ if (savedTheme) {
+ try { localStorage.setItem('gc_theme_mode', savedTheme); } catch (e) {}
+ }
+ if (window.GC_PWA_BRIDGE) window.GC_PWA_BRIDGE.clearOfflineSnapshot();
+ }
+
+ function applyAppTheme(mode, reRenderCharts) {
+ const isDark = mode === 'dark';
+ if (isDark) {
+ document.documentElement.setAttribute('data-theme', 'dark');
+ document.documentElement.setAttribute('data-bs-theme', 'dark');
+ } else {
+ document.documentElement.removeAttribute('data-theme');
+ document.documentElement.removeAttribute('data-bs-theme');
+ }
+ try {
+ localStorage.setItem('gc_theme_mode', isDark ? 'dark' : 'light');
+ } catch (e) {}
+
+ const headerIcon = document.getElementById('themeToggleIcon');
+ const loginIcon = document.getElementById('loginThemeToggleIcon');
+ const headerBtn = document.getElementById('btnThemeToggle');
+ if (headerIcon) {
+ headerIcon.className = isDark ? 'fa-solid fa-sun text-warning' : 'fa-solid fa-moon';
+ }
+ if (loginIcon) {
+ loginIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+ }
+ if (headerBtn) {
+ headerBtn.title = isDark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode';
+ }
+
+ if (typeof Chart !== 'undefined' && Chart.defaults) {
+ Chart.defaults.color = isDark ? '#cbd5e1' : '#475569';
+ Chart.defaults.borderColor = isDark ? 'rgba(148, 163, 184, 0.18)' : 'rgba(0, 0, 0, 0.1)';
+ }
+
+ if (reRenderCharts) {
+ if (currentTab === 'DASHBOARD' && typeof renderCharts === 'function') {
+ renderCharts();
+ } else if (currentTab === 'SALARY' && typeof renderSalaryView === 'function') {
+ renderSalaryView();
+ }
+ }
+ }
+
+ function toggleAppTheme() {
+ const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+ applyAppTheme(isDark ? 'light' : 'dark', true);
+ }
+
  function triggerAutoLogout(silent) {
  const isAuth = localStorage.getItem('cuan_auth_device') || sessionStorage.getItem('cuan_auth_session');
  if (isAuth === 'true') {
- localStorage.clear();
- sessionStorage.clear();
- if (window.GC_PWA_BRIDGE) window.GC_PWA_BRIDGE.clearOfflineSnapshot();
+ clearAuthStoragePreserveTheme();
  if (!silent) {
  alert("⏱️ Sesi Anda sudah habis karena tidak ada pergerakan/aktivitas selama 5 menit. Silakan masuk kembali.");
  }
@@ -3465,6 +3762,7 @@
  });
 
  window.onload = function() {
+ applyAppTheme(localStorage.getItem('gc_theme_mode') === 'dark' ? 'dark' : 'light', false);
  bsModalBuyback = new bootstrap.Modal(document.getElementById('buybackModal'));
  bsModalConfirm = new bootstrap.Modal(document.getElementById('confirmModal'));
  bsModalInputBarang = new bootstrap.Modal(document.getElementById('inputBarangModal'));
@@ -3952,9 +4250,7 @@
  loadAllData(false);
  } else {
  if (isAuth === 'true' && isSessionExpiredByIdle()) {
- localStorage.clear();
- sessionStorage.clear();
- if (window.GC_PWA_BRIDGE) window.GC_PWA_BRIDGE.clearOfflineSnapshot();
+ clearAuthStoragePreserveTheme();
  }
  document.getElementById('loginOverlay').style.display = 'flex';
  document.getElementById('loading').style.display = 'none';
@@ -4058,7 +4354,7 @@
 
  function handleLogout() {
  if (confirm("Keluar dari aplikasi?")) {
- localStorage.clear(); sessionStorage.clear(); if (window.GC_PWA_BRIDGE) window.GC_PWA_BRIDGE.clearOfflineSnapshot();
+ clearAuthStoragePreserveTheme();
  document.getElementById('loginOverlay').style.display = 'flex';
  document.getElementById('viewDashboard').style.display = 'none';
  document.getElementById('viewBuyback').style.display = 'none';
@@ -4325,11 +4621,12 @@
  if (brandPieChartInstance) brandPieChartInstance.destroy();
  let brandLabels = Object.keys(brandCount);
  let brandData = Object.values(brandCount);
+ const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
  brandPieChartInstance = new Chart(ctxPie, {
  type: 'doughnut',
  data: {
  labels: brandLabels.length ? brandLabels : ['Belum Ada Data'],
- datasets: [{ data: brandData.length ? brandData : [1], backgroundColor: ['#198754', '#0d6efd', '#ffc107', '#dc3545', '#6c757d', '#20c997'] }]
+ datasets: [{ data: brandData.length ? brandData : [1], backgroundColor: ['#198754', '#0d6efd', '#ffc107', '#dc3545', '#6c757d', '#20c997'], borderColor: isDarkTheme ? '#1e293b' : '#ffffff', borderWidth: 2 }]
  },
  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: window.innerWidth >= 992 ? 14 : 11 } } } } }
  });
