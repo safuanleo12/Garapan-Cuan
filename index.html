@@ -2322,32 +2322,33 @@
  }
 
  html[data-theme="dark"] {
- --bg-color: #0f172a;
+ --bg-color: #000000;
  color-scheme: dark;
  }
  html[data-theme="dark"] body {
- background-color: #0f172a !important;
- color: #e2e8f0 !important;
+ background-color: #000000 !important;
+ color: #f1f5f9 !important;
  }
  html[data-theme="dark"] .sticky-top-wrapper,
- html[data-theme="dark"] .sticky-sub-panel {
- background-color: #0f172a !important;
+ html[data-theme="dark"] .sticky-sub-panel,
+ html[data-theme="dark"] .mobile-sticky-tx-header {
+ background-color: #000000 !important;
  }
  html[data-theme="dark"] .desktop-sidebar {
- background: #1e293b !important;
- border-right-color: #334155 !important;
- box-shadow: 2px 0 18px rgba(0, 0, 0, 0.35) !important;
+ background: #000000 !important;
+ border-right: 1px solid #222222 !important;
+ box-shadow: none !important;
  }
  html[data-theme="dark"] .desktop-nav-menu button {
- color: #cbd5e1 !important;
+ color: #e2e8f0 !important;
  }
  html[data-theme="dark"] .desktop-nav-menu button:hover:not(.active) {
- background: #273549 !important;
+ background: #141414 !important;
  color: #ffffff !important;
  }
  html[data-theme="dark"] .desktop-footer-info,
  html[data-theme="dark"] .desktop-sidebar .border-top {
- border-color: #334155 !important;
+ border-color: #222222 !important;
  }
  html[data-theme="dark"] .card,
  html[data-theme="dark"] .card-item,
@@ -2366,11 +2367,11 @@
  html[data-theme="dark"] .pwa-install-banner,
  html[data-theme="dark"] #viewSalary .salary-header-bar,
  html[data-theme="dark"] .bg-white {
- background: #1e293b !important;
- background-color: #1e293b !important;
- color: #f1f5f9 !important;
- border-color: #334155 !important;
- box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+ background: #0a0a0a !important;
+ background-color: #0a0a0a !important;
+ color: #f8fafc !important;
+ border: 1px solid #222222 !important;
+ box-shadow: none !important;
  }
  html[data-theme="dark"] .bg-light,
  html[data-theme="dark"] .cuan-calc-box,
@@ -2378,136 +2379,210 @@
  html[data-theme="dark"] .desktop-invoice-text,
  html[data-theme="dark"] .input-group-text,
  html[data-theme="dark"] .btn-toggle-modal {
- background: #273549 !important;
- background-color: #273549 !important;
- color: #e2e8f0 !important;
- border-color: #334155 !important;
+ background: #141414 !important;
+ background-color: #141414 !important;
+ color: #f1f5f9 !important;
+ border-color: #2c2c2c !important;
  }
  html[data-theme="dark"] .suggestion-item:hover {
- background: #334155 !important;
+ background: #1f1f1f !important;
  }
  html[data-theme="dark"] .text-dark,
  html[data-theme="dark"] .desktop-brand-top,
  html[data-theme="dark"] .desktop-footer-info .text-dark {
- color: #f1f5f9 !important;
+ color: #ffffff !important;
  }
  html[data-theme="dark"] .text-muted,
  html[data-theme="dark"] .text-secondary,
  html[data-theme="dark"] .desktop-footer-info .text-secondary {
- color: #94a3b8 !important;
+ color: #a1a1aa !important;
  }
  html[data-theme="dark"] .kpi-stok,
  html[data-theme="dark"] .kpi-stok small,
  html[data-theme="dark"] .kpi-stok .kpi-val-text {
- color: #1e293b !important;
+ color: #0a0a0a !important;
  }
  html[data-theme="dark"] .form-control,
  html[data-theme="dark"] .form-select,
  html[data-theme="dark"] select,
  html[data-theme="dark"] option,
  html[data-theme="dark"] .search-box,
- html[data-theme="dark"] .desktop-search-box {
- background-color: #0f172a !important;
- color: #f1f5f9 !important;
- border-color: #334155 !important;
+ html[data-theme="dark"] .desktop-search-box,
+ html[data-theme="dark"] #dashboardPartnerFilter,
+ html[data-theme="dark"] #monthSelect,
+ html[data-theme="dark"] #salaryYearFilter,
+ html[data-theme="dark"] #tipsMonthFilter,
+ html[data-theme="dark"] #searchInput,
+ html[data-theme="dark"] #searchSalaryInput,
+ html[data-theme="dark"] #searchTipsInput {
+ background-color: #121212 !important;
+ color: #ffffff !important;
+ border-color: #303030 !important;
+ }
+ html[data-theme="dark"] .form-select,
+ html[data-theme="dark"] #dashboardPartnerFilter,
+ html[data-theme="dark"] #monthSelect,
+ html[data-theme="dark"] #salaryYearFilter,
+ html[data-theme="dark"] #tipsMonthFilter {
+ background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
  }
  html[data-theme="dark"] .form-control::placeholder,
  html[data-theme="dark"] .search-box::placeholder {
- color: #64748b !important;
+ color: #71717a !important;
  }
  html[data-theme="dark"] .status-filter-pills button:not(.active) {
- background: #1e293b !important;
- color: #cbd5e1 !important;
- border-color: #334155 !important;
+ background: #0d0d0d !important;
+ color: #e4e4e7 !important;
+ border-color: #2a2a2a !important;
  }
  html[data-theme="dark"] .mobile-bottom-nav {
- background: #1e293b !important;
- border-top-color: #334155 !important;
- box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.4) !important;
+ background: #000000 !important;
+ border-top: 1px solid #222222 !important;
+ box-shadow: none !important;
  }
  html[data-theme="dark"] .mobile-bottom-nav::after {
- background: #1e293b !important;
+ background: #000000 !important;
  }
  html[data-theme="dark"] .mobile-bottom-nav button:not(.active) {
- background: #273549 !important;
- border-color: #334155 !important;
- color: #cbd5e1 !important;
+ background: #121212 !important;
+ border-color: #2a2a2a !important;
+ color: #e4e4e7 !important;
  }
  html[data-theme="dark"] .table {
  --bs-table-bg: transparent;
- --bs-table-color: #e2e8f0;
- --bs-table-border-color: #334155;
+ --bs-table-color: #f4f4f5;
+ --bs-table-border-color: #262626;
  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
- --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
- color: #e2e8f0 !important;
- border-color: #334155 !important;
+ --bs-table-hover-bg: rgba(255, 255, 255, 0.06);
+ color: #f4f4f5 !important;
+ border-color: #262626 !important;
  }
  html[data-theme="dark"] .table thead th,
  html[data-theme="dark"] .table-light {
- background-color: #273549 !important;
- color: #f1f5f9 !important;
- border-color: #334155 !important;
+ background-color: #141414 !important;
+ color: #ffffff !important;
+ border-color: #262626 !important;
  }
  html[data-theme="dark"] .modal-content {
- background-color: #1e293b !important;
- color: #f1f5f9 !important;
- border: 1px solid #334155 !important;
+ background-color: #0a0a0a !important;
+ color: #ffffff !important;
+ border: 1px solid #2c2c2c !important;
  }
  html[data-theme="dark"] .modal-header,
  html[data-theme="dark"] .modal-footer {
- border-color: #334155 !important;
+ border-color: #262626 !important;
  }
  html[data-theme="dark"] .modal-title {
- color: #f1f5f9 !important;
+ color: #ffffff !important;
  }
  html[data-theme="dark"] .mobile-pill-modal {
  background-color: rgba(239, 68, 68, 0.16) !important;
- border-color: rgba(239, 68, 68, 0.35) !important;
+ border-color: rgba(239, 68, 68, 0.4) !important;
  color: #fca5a5 !important;
  }
  html[data-theme="dark"] .mobile-pill-cuan {
  background-color: rgba(34, 197, 94, 0.16) !important;
- border-color: rgba(34, 197, 94, 0.35) !important;
+ border-color: rgba(34, 197, 94, 0.4) !important;
  color: #86efac !important;
  }
  html[data-theme="dark"] .mobile-pill-cuan-neg {
  background-color: rgba(239, 68, 68, 0.16) !important;
- border-color: rgba(239, 68, 68, 0.35) !important;
+ border-color: rgba(239, 68, 68, 0.4) !important;
  color: #fca5a5 !important;
  }
  html[data-theme="dark"] .mobile-pill-buyback {
  background-color: rgba(59, 130, 246, 0.16) !important;
- border-color: rgba(59, 130, 246, 0.35) !important;
+ border-color: rgba(59, 130, 246, 0.4) !important;
  color: #93c5fd !important;
  }
  html[data-theme="dark"] .btn-outline-secondary {
- color: #cbd5e1 !important;
- border-color: #475569 !important;
+ color: #e4e4e7 !important;
+ border-color: #3f3f46 !important;
  }
  html[data-theme="dark"] .btn-outline-secondary:hover {
- background-color: #334155 !important;
+ background-color: #27272a !important;
  color: #ffffff !important;
  }
  html[data-theme="dark"] .btn-light {
- background-color: #273549 !important;
- border-color: #334155 !important;
- color: #e2e8f0 !important;
+ background-color: #141414 !important;
+ border-color: #2c2c2c !important;
+ color: #f4f4f5 !important;
  }
  html[data-theme="dark"] .login-theme-toggle-btn {
  background: rgba(255, 255, 255, 0.08);
- border-color: rgba(255, 255, 255, 0.18);
+ border-color: rgba(255, 255, 255, 0.22);
  color: #fbbf24;
  }
  html[data-theme="dark"] .control-stok-brand-badge,
  html[data-theme="dark"] .badge.mobile-brand-badge,
  html[data-theme="dark"] .summary-breakdown-badge {
- color: #0f172a !important;
+ color: #0a0a0a !important;
  }
+
+ /* Status WhatsApp & Nilai Card (Mobile + Desktop) agar jelas terbaca di AMOLED Dark Mode */
  html[data-theme="dark"] #whatsappStatusWidgetMobile,
- html[data-theme="dark"] .mobile-wa-pill {
- background-color: #1e293b !important;
- border-color: #334155 !important;
- color: #e2e8f0 !important;
+ html[data-theme="dark"] .mobile-whatsapp-pill,
+ html[data-theme="dark"] .mobile-nilai-card {
+ background-color: #121212 !important;
+ border-color: #303030 !important;
+ color: #ffffff !important;
+ }
+ html[data-theme="dark"] #whatsappStatusWidgetMobile span,
+ html[data-theme="dark"] .mobile-whatsapp-pill span,
+ html[data-theme="dark"] #whatsappStatusTextMobile,
+ html[data-theme="dark"] #whatsappStatusText,
+ html[data-theme="dark"] .mobile-nilai-card span {
+ color: #ffffff !important;
+ }
+
+ /* Perbaikan Kontras KPI Finance / Salary (khususnya Salary Bulan Ini & Total Pendapatan) */
+ html[data-theme="dark"] #viewSalary .p-3.rounded-3 {
+ background-color: #101010 !important;
+ }
+ html[data-theme="dark"] #totalSalaryThisMonthLabel,
+ html[data-theme="dark"] #salaryVsCuanDiffThisMonthBadge {
+ color: #d8b4fe !important;
+ }
+ html[data-theme="dark"] #totalSalaryThisMonthDisplay {
+ color: #f3e8ff !important;
+ }
+ html[data-theme="dark"] #totalSalaryAllDisplay {
+ color: #ffffff !important;
+ }
+ html[data-theme="dark"] #viewSalary [style*="color: #0f766e"] {
+ color: #2dd4bf !important;
+ }
+ html[data-theme="dark"] #viewSalary [style*="rgba(111, 66, 193"] {
+ background-color: rgba(168, 85, 247, 0.16) !important;
+ border-color: rgba(192, 132, 252, 0.45) !important;
+ }
+ html[data-theme="dark"] #viewSalary [style*="rgba(13, 148, 136"] {
+ background-color: rgba(20, 184, 166, 0.14) !important;
+ border-color: rgba(45, 212, 191, 0.4) !important;
+ }
+ html[data-theme="dark"] #viewSalary .fa-wallet[style*="color: #6f42c1"] {
+ color: #c084fc !important;
+ opacity: 0.75 !important;
+ }
+ html[data-theme="dark"] #viewSalary .text-primary,
+ html[data-theme="dark"] #viewSalary .text-primary-emphasis,
+ html[data-theme="dark"] #viewTips .text-primary,
+ html[data-theme="dark"] #viewTips .text-primary-emphasis {
+ color: #93c5fd !important;
+ }
+ html[data-theme="dark"] #viewSalary .text-info-emphasis {
+ color: #67e8f9 !important;
+ }
+ html[data-theme="dark"] #viewSalary .text-success,
+ html[data-theme="dark"] #viewSalary .text-success-emphasis {
+ color: #86efac !important;
+ }
+ html[data-theme="dark"] #viewSalary .text-warning-emphasis {
+ color: #fde047 !important;
+ }
+ html[data-theme="dark"] #viewTips .text-danger,
+ html[data-theme="dark"] #viewTips .text-danger-emphasis {
+ color: #fca5a5 !important;
  }
  </style>
 </head>
@@ -3714,8 +3789,8 @@
  }
 
  if (typeof Chart !== 'undefined' && Chart.defaults) {
- Chart.defaults.color = isDark ? '#cbd5e1' : '#475569';
- Chart.defaults.borderColor = isDark ? 'rgba(148, 163, 184, 0.18)' : 'rgba(0, 0, 0, 0.1)';
+ Chart.defaults.color = isDark ? '#e5e7eb' : '#475569';
+ Chart.defaults.borderColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)';
  }
 
  if (reRenderCharts) {
@@ -4626,7 +4701,7 @@
  type: 'doughnut',
  data: {
  labels: brandLabels.length ? brandLabels : ['Belum Ada Data'],
- datasets: [{ data: brandData.length ? brandData : [1], backgroundColor: ['#198754', '#0d6efd', '#ffc107', '#dc3545', '#6c757d', '#20c997'], borderColor: isDarkTheme ? '#1e293b' : '#ffffff', borderWidth: 2 }]
+ datasets: [{ data: brandData.length ? brandData : [1], backgroundColor: ['#198754', '#0d6efd', '#ffc107', '#dc3545', '#6c757d', '#20c997'], borderColor: isDarkTheme ? '#0a0a0a' : '#ffffff', borderWidth: 2 }]
  },
  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: window.innerWidth >= 992 ? 14 : 11 } } } } }
  });
