@@ -25,6 +25,9 @@
  if (localStorage.getItem('gc_theme_mode') === 'dark') {
  document.documentElement.setAttribute('data-theme', 'dark');
  document.documentElement.setAttribute('data-bs-theme', 'dark');
+ document.documentElement.style.backgroundColor = '#000000';
+ var m = document.querySelector('meta[name="theme-color"]');
+ if (m) m.setAttribute('content', '#000000');
  }
  } catch (e) {}
  })();
@@ -2584,6 +2587,38 @@
  html[data-theme="dark"] #viewTips .text-danger-emphasis {
  color: #fca5a5 !important;
  }
+
+ /* Area Judul / Header Utama Hitam Pekat AMOLED saat Dark Mode */
+ html[data-theme="dark"] .header-bar,
+ html[data-theme="dark"] .header-bar.header-dashboard,
+ html[data-theme="dark"] .header-bar.header-readme,
+ html[data-theme="dark"] .header-bar.header-tips,
+ html[data-theme="dark"] .header-bar.header-salary,
+ html[data-theme="dark"] .desktop-header-bar {
+ background: #000000 !important;
+ background-color: #000000 !important;
+ border-bottom: 1px solid #1f1f1f !important;
+ }
+ html[data-theme="dark"] .header-bar .brand-logo-box,
+ html[data-theme="dark"] .header-bar .badge-user-role,
+ html[data-theme="dark"] .header-bar .btn-header-action,
+ html[data-theme="dark"] .header-bar .desktop-header-action,
+ html[data-theme="dark"] .header-bar #whatsappStatusWidget.whatsapp-status-pill,
+ html[data-theme="dark"] .header-bar .desktop-session-status-badge {
+ background: #141414 !important;
+ border-color: #2c2c2c !important;
+ color: #ffffff !important;
+ }
+ html[data-theme="dark"] .header-bar .btn-header-action:hover,
+ html[data-theme="dark"] .header-bar .desktop-header-action:hover {
+ background: #222222 !important;
+ }
+ html[data-theme="dark"] .header-bar .compact-greeting,
+ html[data-theme="dark"] .header-bar .desktop-greeting {
+ background: #111111 !important;
+ border: 1px solid #222222 !important;
+ color: #e5e7eb !important;
+ }
  </style>
 </head>
 <body>
@@ -3793,6 +3828,10 @@
  Chart.defaults.borderColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)';
  }
 
+ if (typeof updatePwaThemeColor === 'function') {
+ updatePwaThemeColor(currentTab);
+ }
+
  if (reRenderCharts) {
  if (currentTab === 'DASHBOARD' && typeof renderCharts === 'function') {
  renderCharts();
@@ -4540,7 +4579,8 @@
  };
 
  function updatePwaThemeColor(tab) {
- const color = PWA_TAB_THEME_COLORS[tab] || '#0d6efd';
+ const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+ const color = isDark ? '#000000' : (PWA_TAB_THEME_COLORS[tab] || '#0d6efd');
  document.documentElement.style.setProperty('--active-theme-color', color);
  document.documentElement.style.backgroundColor = color;
 
