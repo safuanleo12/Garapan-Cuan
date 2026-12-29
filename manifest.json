@@ -1,18 +1,15 @@
 {
-  "name": "GARAPAN CUAN 2026",
+  "name": "Garapan Cuan - Aplikasi Penghasil Cuan",
   "short_name": "Garapan Cuan",
-  "description": "Aplikasi Manajemen Stok, Buyback, Finance Salary, Tips & Analisis Transaksi Garapan Cuan 2026.",
-  "id": "./",
-  "start_url": "./",
+  "description": "Aplikasi Manajemen Transaksi, Inventori, Buyback, Salary & Keuangan Garapan Cuan 2026",
+  "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "any",
-  "background_color": "#0b1b36",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F9FA",
   "theme_color": "#0d6efd",
-  "lang": "id",
-  "dir": "ltr",
-  "categories": ["business", "finance", "productivity"],
+  "lang": "id-ID",
+  "categories": ["finance", "business", "productivity"],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -27,46 +24,10 @@
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
       "src": "./icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Dashboard Transaksi",
-      "short_name": "Dashboard",
-      "description": "Buka ringkasan KPI dan grafik transaksi",
-      "url": "./?view=DASHBOARD",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Stok & Buyback",
-      "short_name": "Buyback",
-      "description": "Kelola stok ready, hold, buyback & barcode",
-      "url": "./?view=BUYBACK",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Finance / Salary",
-      "short_name": "Finance",
-      "description": "Pantau & catat penghasilan bulanan",
-      "url": "./?view=SALARY",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Tips & Lain-Lain",
-      "short_name": "Tips",
-      "description": "Catat pengeluaran tambahan & tips",
-      "url": "./?view=TIPS",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

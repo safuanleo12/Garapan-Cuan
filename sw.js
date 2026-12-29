@@ -1,170 +1,74 @@
 /**
- * Service Worker PWA - GARAPAN CUAN 2026
- * Menggunakan path relatif agar kompatibel penuh di GitHub Pages (baik root maupun subpath repo).
+ * Service Worker PWA Garapan Cuan (Network-First + Bypass GAS Live URL)
+ * - Aset shell PWA di-cache agar bisa di-install (A2HS) & tampil cepat.
+ * - Request ke script.google.com / googleusercontent.com TIDAK PERNAH di-cache
+ *   sehingga setiap perubahan pada Web App Google Apps Script langsung tampil otomatis!
  */
-const SW_VERSION = "gc-pwa-v1.1.2";
-const APP_SHELL_CACHE = SW_VERSION + "-shell";
-const CDN_CACHE = SW_VERSION + "-cdn";
-
-const APP_SHELL_ASSETS = [
+const CACHE_NAME = "garapan-cuan-shell-v2";
+const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./offline.html",
+  "./config.js",
   "./manifest.json",
-  "./pwa-config.js",
-  "./gas-bridge.js",
-  "./pwa-install.js",
+  "./offline.html",
+  "./icons/favicon.png",
+  "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-192.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png",
-  "./icons/favicon-16.png"
+  "./icons/logo-splash.png"
 ];
 
-const CDN_ASSETS = [
-  "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
-  "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
-  "https://cdn.jsdelivr.net/npm/chart.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"
-];
-
-const BYPASS_HOSTS = [
-  "script.google.com",
-  "script.googleusercontent.com",
-  "api.fonnte.com",
-  "drive.google.com",
-  "lh3.googleusercontent.com"
-];
-
-self.addEventListener("install", function (event) {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    Promise.all([
-      caches.open(APP_SHELL_CACHE).then(function (cache) {
-        return Promise.allSettled(
-          APP_SHELL_ASSETS.map(function (url) {
-            return cache.add(url).catch(function () {});
-          })
-        );
-      }),
-      caches.open(CDN_CACHE).then(function (cache) {
-        return Promise.allSettled(
-          CDN_ASSETS.map(function (url) {
-            return cache.add(url).catch(function () {});
-          })
-        );
-      })
-    ]).then(function () {
-      return self.skipWaiting();
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
   );
+  self.skipWaiting();
 });
 
-self.addEventListener("activate", function (event) {
-  const validCaches = new Set([APP_SHELL_CACHE, CDN_CACHE, "gc-appdata-snapshot-v1"]);
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(
-        keys.map(function (key) {
-          if (!validCaches.has(key)) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
   );
+  self.clients.claim();
 });
 
-self.addEventListener("message", function (event) {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
-
-self.addEventListener("fetch", function (event) {
+self.addEventListener("fetch", (event) => {
   const req = event.request;
-
-  // Jangan pernah intercept POST/PUT/DELETE atau API Google Apps Script / Fonnte
   if (req.method !== "GET") return;
 
-  let url;
-  try {
-    url = new URL(req.url);
-  } catch (e) {
+  const url = new URL(req.url);
+
+  // JANGAN cache Google Apps Script & Googleusercontent agar selalu live auto-update!
+  if (
+    url.hostname.includes("script.google.com") ||
+    url.hostname.includes("googleusercontent.com") ||
+    url.hostname.includes("googleapis.com")
+  ) {
     return;
   }
 
-  if (url.protocol !== "http:" && url.protocol !== "https:") return;
-
-  if (BYPASS_HOSTS.some(function (host) { return url.hostname === host || url.hostname.endsWith("." + host); })) {
-    return;
-  }
-
-  // Navigasi halaman (HTML): Network-First agar update GitHub Pages selalu cepat masuk
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then(function (networkResp) {
-          if (networkResp && networkResp.ok) {
-            const copy = networkResp.clone();
-            caches.open(APP_SHELL_CACHE).then(function (cache) {
-              cache.put("./index.html", copy);
-            });
-          }
-          return networkResp;
-        })
-        .catch(function () {
-          return caches.match("./index.html").then(function (cached) {
-            return cached || caches.match("./offline.html");
-          });
-        })
-    );
-    return;
-  }
-
-  // File internal PWA (same-origin): Network-First dengan fallback cache
+  // Hanya tangani file dari origin GitHub Pages ini dengan strategi Network-First
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)
-        .then(function (networkResp) {
-          if (networkResp && networkResp.ok) {
-            const copy = networkResp.clone();
-            caches.open(APP_SHELL_CACHE).then(function (cache) {
-              cache.put(req, copy);
-            });
+        .then((networkRes) => {
+          if (networkRes && networkRes.status === 200) {
+            const clone = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           }
-          return networkResp;
+          return networkRes;
         })
-        .catch(function () {
-          return caches.match(req);
+        .catch(async () => {
+          const cached = await caches.match(req);
+          if (cached) return cached;
+          if (req.mode === "navigate") {
+            return caches.match("./offline.html");
+          }
+          return new Response("Offline", { status: 503, statusText: "Offline" });
         })
     );
-    return;
   }
-
-  // Aset CDN (Bootstrap, FontAwesome, Chart.js, jsPDF, Webfonts): Cache-First + refresh latar belakang
-  event.respondWith(
-    caches.match(req).then(function (cached) {
-      const fetchPromise = fetch(req)
-        .then(function (networkResp) {
-          if (networkResp && (networkResp.ok || networkResp.type === "opaque")) {
-            const copy = networkResp.clone();
-            caches.open(CDN_CACHE).then(function (cache) {
-              cache.put(req, copy);
-            });
-          }
-          return networkResp;
-        })
-        .catch(function () {
-          return cached;
-        });
-
-      return cached || fetchPromise;
-    })
-  );
 });
