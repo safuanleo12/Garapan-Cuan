@@ -85,22 +85,32 @@
       pointer-events: none;
     }
 
-    /* Fullscreen Live Web App Frame (Auto-Update langsung dari GAS Deployment)
-       Gunakan bottom: 0 & 100% (BUKAN 100dvh) agar tidak menyisakan celah kosong di bawah pada iOS Standalone PWA */
-    #gasAppFrame {
+    /* Container non-replaced agar top + bottom:0 selalu mengisi penuh hingga tepi paling bawah layar iOS/Android
+       (tanpa properti height yang menimpa bottom:0) */
+    #appFrameWrap {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
       left: 0;
       right: 0;
       bottom: 0;
+      z-index: 1;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] #appFrameWrap {
+      background: #000000;
+    }
+
+    /* Fullscreen Live Web App Frame di dalam #appFrameWrap */
+    #gasAppFrame {
       width: 100%;
-      height: calc(100% - env(safe-area-inset-top, 0px));
+      height: 100%;
       border: 0;
       display: block;
       background: #ffffff;
       opacity: 0;
       transition: opacity 0.35s ease;
-      z-index: 1;
     }
 
     html[data-theme="dark"] #gasAppFrame {
@@ -393,13 +403,15 @@
   <div id="pwaStatusBarBg" aria-hidden="true"></div>
 
   <!-- Live Web App dari Google Apps Script Deployment (Otomatis selalu versi terbaru) -->
-  <iframe
-    id="gasAppFrame"
-    title="Garapan Cuan Web App"
-    allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation"
-    allowfullscreen
-    referrerpolicy="no-referrer-when-downgrade"
-  ></iframe>
+  <div id="appFrameWrap">
+    <iframe
+      id="gasAppFrame"
+      title="Garapan Cuan Web App"
+      allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
 
   <!-- Splash Screen -->
   <div id="splashScreen" role="status" aria-live="polite">

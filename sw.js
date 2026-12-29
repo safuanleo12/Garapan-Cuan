@@ -4,7 +4,7 @@
  * - Request ke script.google.com / googleusercontent.com TIDAK PERNAH di-cache
  *   sehingga setiap perubahan pada Web App Google Apps Script langsung tampil otomatis!
  */
-const CACHE_NAME = "garapan-cuan-shell-v3";
+const CACHE_NAME = "garapan-cuan-shell-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
